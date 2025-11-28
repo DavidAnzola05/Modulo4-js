@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>CRUD Tareas</title>
+<style>
+  body { font-family: Arial; padding: 20px; }
+  input { padding: 8px; margin-right: 10px; }
+  button { padding: 8px; margin: 5px; }
+  li { margin: 8px 0; }
+</style>
+</head>
+<body>
+
+<h2>Gestor de Tareas</h2>
+
+<input id="tarea" placeholder="Nueva tarea">
+<button onclick="agregar()">Agregar</button>
+
+<ul id="lista"></ul>
+
+<script>
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+function guardar() {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+function mostrar() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "";
+    tareas.forEach(t => {
+        ul.innerHTML += `
+        <li>
+            ${t.texto}
+            <button onclick="completar(${t.id})">✔</button>
+            <button onclick="editar(${t.id})">✏</button>
+            <button onclick="eliminar(${t.id})">🗑</button>
+        </li>`;
+    });
+}
+
+function agregar() {
+    const entrada = document.getElementById("tarea");
+    if (!entrada.value.trim()) return alert("Escribe algo");
+
+    tareas.push({ id: Date.now(), texto: entrada.value });
+    guardar();
+    mostrar();
+    entrada.value = "";
+}
+
+function editar(id) {
+    const t = tareas.find(x => x.id === id);
+    const nuevo = prompt("Editar tarea:", t.texto);
+    if (nuevo) {
+        t.texto = nuevo;
+        guardar();
+        mostrar();
+    }
+}
+
+function eliminar(id) {
+    tareas = tareas.filter(x => x.id !== id);
+    guardar();
+    mostrar();
+}
+
+function completar(id) {
+    alert("Tarea completada!");
+}
+
+mostrar();
+</script>
+
+</body>
+</html>

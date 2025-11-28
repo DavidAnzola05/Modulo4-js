@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Usuarios API</h2>
+<button onclick="cargarUsuarios()">Cargar</button>
+
+<ul id="lista"></ul>
+
+<script>
+async function cargarUsuarios() {
+    const ul = document.getElementById("lista");
+    ul.innerHTML = "Cargando...";
+
+    try {
+        const res = await fetch("https://jsonplaceholder.typicode.com/users");
+        const datos = await res.json();
+
+        ul.innerHTML = "";
+
+        datos.slice(0, 10).forEach(u => {
+            ul.innerHTML += `
+                <li>
+                    <strong>${u.name}</strong>
+                    <br>Email: ${u.email}
+                    <br>Empresa: ${u.company.name}
+                </li><br>
+            `;
+        });
+
+    } catch (e) {
+        ul.innerHTML = "❌ No se pudo cargar la información";
+    }
+}
+</script>
+
+</body>
+</html>

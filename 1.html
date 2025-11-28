@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Conversor</title>
+</head>
+<body>
+
+<h2>Convertidor de Monedas</h2>
+
+<input id="valor" type="number" placeholder="Cantidad">
+<select id="tipo">
+    <option value="cop_usd">COP → USD</option>
+    <option value="usd_cop">USD → COP</option>
+    <option value="cop_eur">COP → EUR</option>
+</select>
+
+<button onclick="convertir()">Convertir</button>
+
+<h3 id="resultado"></h3>
+
+<script>
+function copToUsd(v) { return v / 4000; }
+function usdToCop(v) { return v * 4000; }
+function copToEur(v) { return v / 4300; }
+
+function convertir() {
+    const valor = Number(document.getElementById("valor").value);
+    const tipo = document.getElementById("tipo").value;
+    const r = document.getElementById("resultado");
+
+    if (!valor) return r.innerHTML = "Digite un valor válido.";
+
+    let total = 0;
+
+    if (tipo === "cop_usd") total = copToUsd(valor);
+    if (tipo === "usd_cop") total = usdToCop(valor);
+    if (tipo === "cop_eur") total = copToEur(valor);
+
+    r.innerHTML = `Resultado: <strong>${total.toFixed(2)}</strong>`;
+}
+</script>
+
+</body>
+</html>
